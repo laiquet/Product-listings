@@ -1,0 +1,9 @@
+entrypoint: "gunicorn -b:$PORT main:app"
+env: flex
+resources: 
+  cpu: 8
+  disk_size_gb: 150
+  memory_gb: 20
+runtime: python
+runtime_config: 
+  python_version: 3

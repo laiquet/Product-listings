@@ -1,0 +1,132 @@
+{% extends 'index.html' %}
+
+{% block body %}
+
+<div class="container" id="myrow">
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <a class="nav-link active" id="uploadimg" href="#upload-image">Upload Image</a>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+          <div class="tab-pane active" id="upload-image" role="tabpanel" aria-labelledby="uploadimg">
+            <div class="row">
+                <div class="col">
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        <p>
+                            <input type="file" name="image_name" class="btn" style="background-color: #EAEDED;" required>
+                        </p>
+                        <p>
+                            <input type="submit" value="submit" class="btn" style="background-color: #EAEDED;">
+                        </p>
+                    </form>
+                </div>
+            </div>
+          </div>
+      </div>
+</div>
+
+{% if fileupload %}
+    <form action="" method="get" class="form-results">
+        <div class="imgbox">
+            <img class="imgtoshow" src="/static/upload/{{ image_fname }}" alt="Uploaded Image"> 
+        </div>
+
+        <div class="results">
+            <div class="form-results">
+                <label for="category"> <b>Category:</b> </label>
+                <input type="text" name="category" id="cat_name" value=" {{data['Category'][0]}} " readonly> 
+
+                <label for="True category"> <b>Categories:</b> </label>
+                <select name="All categories" id="true_cat" onchange="changeInputAllCat(event)">
+                    <option value="">-------</option>
+                    {% for cat in data['all_cats'] %}
+                        <option value={{ cat }}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-results">
+                <label for="subcategory"> <b>Sub-Category:</b> </label>
+                <input type="text" name="subcategory" id="subcat_name" value="{{ data['Subcategory']['1st Prediction'] }}" readonly>
+
+                <label for="Top K subcategory"> <b>Top 3 Predicted Sub-Categories:</b> </label>
+                <select name="subcategories" id="topk_subcat" onchange="changeInputSubCat(event)">
+                    {% for key, value in data['Subcategory'].items() %}
+                        <option value={{ value }}>{{ value }}</option>
+                    {% endfor %}
+                </select>
+                <label for="True subcategory"> <b>Sub-Categories:</b> </label>
+                <select name="All subcategories" id="all_subcat" onchange="changeInputAllSubCat(event)">
+                    <option value="">-------</option>
+                    {% for subcat in data['all_subcats'] %}
+                        <option value={{ subcat }}>{{ subcat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-results">
+                <label for="color">  <b>Color:</b> </label>
+                <input type="text" name="color" id="col_name" value="{{ data['Color']['1st Prediction'] }}" readonly>
+
+                <label for="Top K color"> <b>Top 3 Predicted Colors:</b> </label>
+                <select name="colors" id="topk_col" onchange="changeInputCol(event)">
+                    {% for key, value in data['Color'].items() %}
+                        <option value={{ value }}>{{ value }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="True color"> <b>Colors:</b> </label>
+                <select name="All colors" id="all_col" onchange="changeInputAllCol(event)">
+                    <option value="">-------</option>
+                    {% for colr in data['all_cols'] %}
+                        <option value={{ colr }}>{{ colr }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-results">
+                <label for="material"> <b>Material:</b> </label>
+                <input type="text" name="material" id="mat_name" value="{{ data['Material']['1st Prediction'] }}" readonly>
+
+                <label for="Top K material"> <b>Top 3 Predicted Materials:</b> </label>
+                <select name="materials" id="topk_mat" onchange="changeInputMat(event)">
+                    {% for key, value in data['Material'].items() %}
+                        <option value={{ value }}>{{ value }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="True material"> <b>Materials:</b> </label>
+                <select name="All Materials" id="all_mat" onchange="changeInputAllMat(event)">
+                    <option value="">-------</option>
+                    {% for mat in data['all_mats'] %}
+                        <option value={{ mat }}>{{ mat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+			
+			<div class="form-results">
+                <label for="brand"> <b>Brand:</b> </label>
+                <input type="text" name="brand" id="brand_name" value="{{ data['Brand']['1st Prediction'] }}" readonly>
+
+                <label for="Top K Brand"> <b>Top 3 Predicted Brands:</b> </label>
+                <select name="brands" id="topk_brnd" onchange="changeInputBrnd(event)">
+                    {% for key, value in data['Brand'].items() %}
+                        <option value={{ value }}>{{ value }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="True Brand"> <b>Brands:</b> </label>
+                <select name="All Brands" id="all_brnd" onchange="changeInputAllBrnd(event)">
+                    <option value="">-------</option>
+                    {% for brnd in data['all_brnds'] %}
+                        <option value={{ brnd }}>{{ brnd }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </form>
+{% endif %}
+
+{% endblock %}

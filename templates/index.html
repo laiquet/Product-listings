@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Fast Product Listing (Demo)- Vestiaire Collective
+        </title>
+        <!-- Bootstrap 4 -->
+        <link rel="stylesheet" href="/static/css/bootstrap.css">
+        <link rel="stylesheet" href="/static/css/stylesheet.css">
+        <script src="/static/js/bootstrap.js"></script>
+        <script src="/static/js/bootstrap.bundle.js"></script>
+        <script src="/static/js/jquery-3.5.1.js"></script>
+        <script>
+            //For all Attributes
+            function changeInputAllCat(e) {
+                document.getElementById("cat_name").value = e.target.value
+            }
+        
+            function changeInputAllSubCat(e) {
+                document.getElementById("subcat_name").value = e.target.value
+            }
+        
+            function changeInputAllCol(e) {
+                document.getElementById("col_name").value = e.target.value
+            }
+        
+            function changeInputAllMat(e) {
+                document.getElementById("mat_name").value = e.target.value
+            }
+            function changeInputAllBrnd(e) {
+                document.getElementById("brand_name").value = e.target.value
+            }
+        
+            //For Top K Attributes
+            function changeInputSubCat(e) {
+                document.getElementById("subcat_name").value = e.target.value
+            }
+        
+            function changeInputCol(e) {
+                document.getElementById("col_name").value = e.target.value
+            }
+        
+            function changeInputMat(e) {
+                document.getElementById("mat_name").value = e.target.value
+            }
+            function changeInputBrnd(e) {
+                document.getElementById("brand_name").value = e.target.value
+            }
+        </script>
+		<link rel="icon" type="image/png" href="/static/images/favicon.jpg"/>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#CB4335">
+            <a class="navbar-brand" href="#">Fast Product Listing App (Demo)</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </nav>
+        <br>
+        <br>
+        <br>
+
+        {% block body %}
+        
+        
+        {% endblock   %}
+        <!-- footer -->
+        <div class='container'>
+            <hr>
+            <footer>
+                Powered by <a href="https://clipdrop.co/"> Init ML </a>
+            </footer>
+        </div>
+    </body>
+</html>
